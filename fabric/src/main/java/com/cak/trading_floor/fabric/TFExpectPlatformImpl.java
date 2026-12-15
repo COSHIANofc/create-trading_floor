@@ -6,4 +6,7 @@ public class TFExpectPlatformImpl {
 	public static String platformName() {
 		return FabricLoader.getInstance().isModLoaded("quilt_loader") ? "Quilt" : "Fabric";
 	}
+    public static int animationTicks() {
+        return net.createmod.catnip.animation.AnimationTickHolder.getTicks();
+    }
 }

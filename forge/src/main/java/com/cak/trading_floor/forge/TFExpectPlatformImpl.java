@@ -9,4 +9,7 @@ public class TFExpectPlatformImpl {
         return PLATFORM_NAME;
     }
     
+    public static int animationTicks() {
+        return net.createmod.catnip.utility.AnimationTickHolder.getTicks();
+    }
 }

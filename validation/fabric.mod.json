@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "trading_floor_smoke",
+  "version": "1.0.0",
+  "name": "Trading Floor isolated smoke checks",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.cak.trading_floor.validation.TradingFloorSmoke"],
+    "client": ["com.cak.trading_floor.validation.TradingFloorClientSmoke"]
+  },
+  "depends": {
+    "minecraft": "1.20.1",
+    "fabricloader": ">=0.17.2",
+    "fabric-api": ">=0.92.6+1.20.1",
+    "create": ">=6.0.8.1",
+    "trading_floor": "*"
+  }
+}

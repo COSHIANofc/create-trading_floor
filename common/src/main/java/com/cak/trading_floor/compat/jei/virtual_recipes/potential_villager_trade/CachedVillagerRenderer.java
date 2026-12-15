@@ -1,6 +1,6 @@
 package com.cak.trading_floor.compat.jei.virtual_recipes.potential_villager_trade;
 
-import net.createmod.catnip.utility.AnimationTickHolder;
+import com.cak.trading_floor.TFExpectPlatform;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -46,7 +46,7 @@ public class CachedVillagerRenderer {
     }
     
     private static VillagerData setCycleOfVillagerType(VillagerData recipeSpecificData) {
-        int villagerTypeIndex = (AnimationTickHolder.getTicks() / 20) % ALL_BASE_VILLAGER_TYPES.size();
+        int villagerTypeIndex = (TFExpectPlatform.animationTicks() / 20) % ALL_BASE_VILLAGER_TYPES.size();
         return recipeSpecificData.setType(ALL_BASE_VILLAGER_TYPES.get(villagerTypeIndex));
     }
     

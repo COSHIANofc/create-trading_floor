@@ -9,12 +9,12 @@ import com.tterrag.registrate.util.entry.RegistryEntry;
 
 import java.util.function.Supplier;
 
-import static com.simibubi.create.Create.REGISTRATE;
+import static com.cak.trading_floor.registry.TFRegistry.REGISTRATE;
 
 public class TFDisplaySources {
 
-    public static final RegistryEntry<CurrentTradeCompletedCountDisplay> TRADE_COMPLETED_COUNT = simple("trade_completed_count", CurrentTradeCompletedCountDisplay::new);
-    public static final RegistryEntry<TradeProductSumDisplay> TRADE_PRODUCT_SUM = simple("trade_product_sum", TradeProductSumDisplay::new);
+    public static final RegistryEntry<CurrentTradeCompletedCountDisplay> TRADE_COMPLETED_COUNT = simple("trading_depot_source_trade_completed_count", CurrentTradeCompletedCountDisplay::new);
+    public static final RegistryEntry<TradeProductSumDisplay> TRADE_PRODUCT_SUM = simple("trading_depot_source_trade_product_sum", TradeProductSumDisplay::new);
 
 
     private static <T extends DisplaySource> RegistryEntry<T> simple(String name, Supplier<T> supplier) {

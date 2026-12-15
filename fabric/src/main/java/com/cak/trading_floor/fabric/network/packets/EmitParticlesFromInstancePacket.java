@@ -48,7 +48,7 @@ public class EmitParticlesFromInstancePacket extends SimplePacketBase {
         if (emitter == null)
             throw new RuntimeException("Couldn't resolve local emitter instance, expected " + emitterHash);
         
-        emitter.emitParticles(Minecraft.getInstance().level, origin, count);
+        context.enqueueWork(() -> emitter.emitParticles(Minecraft.getInstance().level, origin, count));
         return true;
     }
     

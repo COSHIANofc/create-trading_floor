@@ -20,6 +20,7 @@ configurations {
 }
 
 repositories {
+    maven { url = "https://maven.createmod.net/" }
     // mavens for Fabric-exclusives
     maven { url = "https://api.modrinth.com/maven" } // LazyDFU
     maven { url = "https://maven.terraformersmc.com/releases/" } // Mod Menu
@@ -45,7 +46,18 @@ dependencies {
     modImplementation("net.fabricmc.fabric-api:fabric-api:${fabric_api_version}")
 
     // Create - dependencies are added transitively
-    modImplementation("com.simibubi.create:create-fabric-${minecraft_version}:${create_fabric_version}")
+    modImplementation("maven.modrinth:create-fabric:${create_fabric_version}") { transitive = false }
+    // Public APIs embedded by Create; compile against their exact bundled versions.
+    modCompileOnly("com.tterrag.registrate_fabric:Registrate:${registrate_fabric_version}") { transitive = false }
+    modCompileOnly("dev.engine-room.flywheel:flywheel-fabric-${minecraft_version}:${flywheel_fabric_version}") { transitive = false }
+    modCompileOnly("net.createmod.ponder:Ponder-Fabric-${minecraft_version}:${ponder_fabric_version}") { transitive = false }
+    modCompileOnly("io.github.fabricators_of_create.Porting-Lib:base:${porting_lib_version}") { transitive = false }
+    modCompileOnly("io.github.fabricators_of_create.Porting-Lib:transfer:${porting_lib_version}") { transitive = false }
+    modCompileOnly("io.github.fabricators_of_create.Porting-Lib:common:${porting_lib_version}") { transitive = false }
+    modCompileOnly("io.github.fabricators_of_create.Porting-Lib:fluids:${porting_lib_version}") { transitive = false }
+    modCompileOnly("io.github.fabricators_of_create.Porting-Lib:networking:${porting_lib_version}") { transitive = false }
+
+    compileOnly("com.google.code.findbugs:jsr305:3.0.2")
 
     // Development QOL
     modLocalRuntime("maven.modrinth:lazydfu:${lazydfu_version}")
@@ -75,7 +87,7 @@ processResources {
             "fabric_loader_version", fabric_loader_version,
             "fabric_api_version", fabric_api_version,
             "minecraft_version", minecraft_version,
-            "create_version", create_fabric_version // on fabric, use the entire version, unlike forge
+            "create_version", create_fabric_min_version
     )
     properties.forEach((k, v) -> inputs.property(k, v))
 

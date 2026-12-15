@@ -3,7 +3,9 @@ package com.cak.trading_floor.fabric;
 import com.cak.trading_floor.TradingFloor;
 import com.cak.trading_floor.fabric.network.TFPackets;
 import com.cak.trading_floor.registry.TFRegistry;
-import com.simibubi.create.AllPackets;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllCreativeModeTabs;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.api.ModInitializer;
 
 public class TradingFloorFabric implements ModInitializer {
@@ -12,6 +14,8 @@ public class TradingFloorFabric implements ModInitializer {
     public void onInitialize() {
         TradingFloor.init();
         TFRegistry.REGISTRATE.register();
+        ItemGroupEvents.modifyEntriesEvent(AllCreativeModeTabs.BASE_CREATIVE_TAB.key())
+            .register(entries -> entries.addAfter(AllBlocks.DEPOT.asItem(), TFRegistry.TRADING_DEPOT.asItem()));
         TFPackets.registerPackets();
         TFPackets.getChannel().initServerListener();
         TradingFloor.LOGGER.info("Finished Initialisation For Mod: " + TradingFloor.MOD_ID);

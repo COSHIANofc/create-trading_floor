@@ -21,4 +21,8 @@ public class TFExpectPlatform {
         // Just throw an error, the content should get replaced at runtime.
         throw new AssertionError();
     }
+    @ExpectPlatform
+    public static int animationTicks() {
+        throw new AssertionError();
+    }
 }

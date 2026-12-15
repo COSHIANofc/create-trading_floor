@@ -9,7 +9,6 @@ pluginManagement {
 }
 
 include("common")
-include("fabric")
-include("forge")
+providers.gradleProperty("enabled_platforms").get().split(",").each { include(it.trim()) }
 
 rootProject.name = "create-trading-floor"
